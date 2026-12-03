@@ -42,16 +42,18 @@ public class SelectionView extends VBox {
 
         Button startButton = new Button("Start Battle");
         startButton.setStyle("-fx-font-size: 15px; -fx-padding: 8 20;");
-        startButton.setOnAction(e -> {
-            Character hero = createSelectedHero();
-            hero.addItem(new HealthPotion());
-            hero.addItem(new HealthPotion());
-
-            Character enemy = createSelectedEnemy();
-            onStartBattle.accept(hero, enemy);
-        });
+        startButton.setOnAction(e -> startSelectedBattle(onStartBattle));
 
         getChildren().addAll(titleLabel, heroLabel, heroBox, enemyLabel, enemyBox, startButton);
+    }
+
+    private void startSelectedBattle(BiConsumer<Character, Character> onStartBattle) {
+        Character hero = createSelectedHero();
+        hero.addItem(new HealthPotion());
+        hero.addItem(new HealthPotion());
+
+        Character enemy = createSelectedEnemy();
+        onStartBattle.accept(hero, enemy);
     }
 
     private Character createSelectedHero() {

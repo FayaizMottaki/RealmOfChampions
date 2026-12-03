@@ -36,7 +36,8 @@ public class SelectionView extends VBox {
         enemyBox = new ComboBox<>();
         enemyBox.getItems().addAll(
             "Sneaky Goblin (50 HP, 10 ATK)",
-            "Brutal Orc (150 HP, 25 ATK)"
+            "Brutal Orc (150 HP, 25 ATK)",
+            "Ancient Dragon (200 HP, 30 ATK)"
         );
         enemyBox.getSelectionModel().selectFirst();
 
@@ -65,6 +66,10 @@ public class SelectionView extends VBox {
 
     private Character createSelectedEnemy() {
         int index = enemyBox.getSelectionModel().getSelectedIndex();
-        return (index == 1) ? new Orc("Grom the Orc") : new Goblin("Sneaky Goblin");
+        return switch (index) {
+            case 1 -> new Orc("Grom the Orc");
+            case 2 -> new Dragon("Ignis the Dragon");
+            default -> new Goblin("Sneaky Goblin");
+        };
     }
 }

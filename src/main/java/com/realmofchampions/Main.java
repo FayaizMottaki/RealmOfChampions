@@ -30,10 +30,15 @@ public class Main {
         System.out.println("\nSelect your opponent:");
         System.out.println("1. Sneaky Goblin (Easy)");
         System.out.println("2. Brutal Orc (Hard)");
+        System.out.println("3. Ancient Dragon (Boss)");
         System.out.print("Choice: ");
 
         int enemyChoice = scanner.hasNextInt() ? scanner.nextInt() : 1;
-        Character enemy = (enemyChoice == 2) ? new Orc("Grom the Orc") : new Goblin("Sneaky Goblin");
+        Character enemy = switch (enemyChoice) {
+            case 2 -> new Orc("Grom the Orc");
+            case 3 -> new Dragon("Ignis the Dragon");
+            default -> new Goblin("Sneaky Goblin");
+        };
 
         BattleController controller = new BattleController(hero, enemy);
 

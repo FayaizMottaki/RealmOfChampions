@@ -210,28 +210,68 @@ public class ArenaCanvas extends Canvas {
 
     private void drawEnemy(GraphicsContext gc, double x, double y) {
         boolean isOrc = enemy instanceof Orc;
-        double sizeOffset = isOrc ? 12 : 0;
-        Color bodyColor = enemyHitFlash ? Color.RED : (isOrc ? Color.DARKOLIVEGREEN : Color.LIMEGREEN);
+        boolean isDragon = enemy instanceof Dragon;
+        double sizeOffset = isDragon ? 18 : (isOrc ? 12 : 0);
+
+        Color normalColor = isDragon ? Color.FIREBRICK : (isOrc ? Color.DARKOLIVEGREEN : Color.LIMEGREEN);
+        Color bodyColor = enemyHitFlash ? (isDragon ? Color.WHITE : Color.RED) : normalColor;
 
         // Shadow
         gc.setFill(Color.rgb(0, 0, 0, 0.35));
         gc.fillOval(x - 5, y + 60, 50 + sizeOffset, 12);
+
+        // Dragon Wings (drawn behind the body)
+        if (isDragon) {
+            gc.setFill(enemyHitFlash ? Color.WHITE : Color.MAROON);
+            gc.fillPolygon(
+                new double[]{x + 42, x + 82, x + 62},
+                new double[]{y + 18, y - 16, y + 34},
+                3
+            );
+            gc.fillPolygon(
+                new double[]{x + 12, x - 22, x + 4},
+                new double[]{y + 14, y - 14, y + 28},
+                3
+            );
+        }
 
         // Body & Head
         gc.setFill(bodyColor);
         gc.fillRoundRect(x, y + 20 - sizeOffset, 40 + sizeOffset, 45 + sizeOffset, 10, 10);
         gc.fillOval(x + 7, y - 5 - sizeOffset, 26 + sizeOffset / 2, 26 + sizeOffset / 2);
 
+        // Dragon Horns
+        if (isDragon) {
+            gc.setFill(Color.GOLD);
+            gc.fillPolygon(
+                new double[]{x + 10, x + 4, x + 17},
+                new double[]{y - 18, y - 34, y - 20},
+                3
+            );
+            gc.fillPolygon(
+                new double[]{x + 28, x + 38, x + 22},
+                new double[]{y - 18, y - 34, y - 20},
+                3
+            );
+        }
+
         // Angry Eyes
         gc.setFill(Color.YELLOW);
         gc.fillOval(x + 10, y + 4 - sizeOffset, 5, 5);
         gc.fillOval(x + 20, y + 4 - sizeOffset, 5, 5);
 
-        // Weapon
-        gc.setFill(Color.DARKGRAY);
-        gc.fillRect(x - 12, y + 10, 6, 38);
-        if (isOrc) {
-            gc.fillRect(x - 20, y + 5, 22, 14); // Warhammer head
+        // Weapon or Dragon Flame
+        if (isDragon) {
+            gc.setFill(Color.ORANGERED);
+            gc.fillOval(x - 24, y + 6, 20, 14);
+            gc.setFill(Color.YELLOW);
+            gc.fillOval(x - 19, y + 9, 11, 8);
+        } else {
+            gc.setFill(Color.DARKGRAY);
+            gc.fillRect(x - 12, y + 10, 6, 38);
+            if (isOrc) {
+                gc.fillRect(x - 20, y + 5, 22, 14); // Warhammer head
+            }
         }
     }
 }

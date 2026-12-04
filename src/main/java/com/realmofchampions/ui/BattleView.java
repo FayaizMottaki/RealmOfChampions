@@ -144,23 +144,35 @@ public class BattleView extends VBox {
         Character hero = controller.getHero();
         Character enemy = controller.getEnemy();
 
+        updateHealthDisplay(hero, enemy);
+        arenaCanvas.draw();
+        updatePotionButton(hero);
+        updateBattleLog();
+        updateBattleStatus(hero, enemy);
+    }
+
+    private void updateHealthDisplay(Character hero, Character enemy) {
         heroHpLabel.setText("HP: " + hero.getHealth() + " / " + hero.getMaxHealth());
         heroHpBar.setProgress((double) hero.getHealth() / hero.getMaxHealth());
 
         enemyHpLabel.setText("HP: " + enemy.getHealth() + " / " + enemy.getMaxHealth());
         enemyHpBar.setProgress((double) enemy.getHealth() / enemy.getMaxHealth());
+    }
 
-        arenaCanvas.draw();
-
+    private void updatePotionButton(Character hero) {
         int potionCount = hero.getInventory().size();
         potionBtn.setText("Use Potion (" + potionCount + ")");
+    }
 
+    private void updateBattleLog() {
         logArea.clear();
         for (String entry : controller.getBattleLog().getLogs()) {
             logArea.appendText(entry + "\n");
         }
         logArea.setScrollTop(Double.MAX_VALUE);
+    }
 
+    private void updateBattleStatus(Character hero, Character enemy) {
         BattleState state = controller.getCurrentState();
         if (state == BattleState.VICTORY) {
             statusLabel.setText("VICTORY! You defeated " + enemy.getName() + "!");

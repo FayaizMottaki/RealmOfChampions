@@ -129,7 +129,13 @@ public class ArenaCanvas extends Canvas {
 
     public void draw() {
         GraphicsContext gc = getGraphicsContext2D();
+        drawArenaBackground(gc);
+        drawFighters(gc);
+        drawProjectile(gc);
+        drawFloatingText(gc);
+    }
 
+    private void drawArenaBackground(GraphicsContext gc) {
         // Sky & Arena Ground
         gc.setFill(Color.web("#1e293b"));
         gc.fillRect(0, 0, getWidth(), 155);
@@ -138,7 +144,9 @@ public class ArenaCanvas extends Canvas {
         gc.setStroke(Color.web("#475569"));
         gc.setLineWidth(2);
         gc.strokeLine(0, 155, getWidth(), 155);
+    }
 
+    private void drawFighters(GraphicsContext gc) {
         // Draw Hero (Left) & Enemy (Right)
         if (hero.isAlive() || showDefeatedHeroDuringAnimation) {
             drawHero(gc, 120 + heroOffsetX, 90);
@@ -146,7 +154,9 @@ public class ArenaCanvas extends Canvas {
         if (enemy.isAlive() || showDefeatedEnemyDuringAnimation) {
             drawEnemy(gc, 470 + enemyOffsetX, 90);
         }
+    }
 
+    private void drawProjectile(GraphicsContext gc) {
         // Draw Special Projectile if active
         if (projectileX > 0) {
             gc.setFill(projectileColor);
@@ -154,7 +164,9 @@ public class ArenaCanvas extends Canvas {
             gc.setFill(Color.WHITE);
             gc.fillOval(projectileX + 6, 111, 10, 10);
         }
+    }
 
+    private void drawFloatingText(GraphicsContext gc) {
         // Draw Floating Damage / Heal Text
         if (!floatingText.isEmpty()) {
             gc.setFont(Font.font("System", FontWeight.BOLD, 20));

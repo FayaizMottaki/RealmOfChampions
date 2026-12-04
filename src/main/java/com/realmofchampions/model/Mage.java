@@ -7,7 +7,7 @@ public class Mage extends Character implements SpecialAbility {
     private int cooldown = 0;
 
     public Mage(String name) {
-        super(name, 70, 30);
+        super(name, 190, 24);
     }
 
     @Override

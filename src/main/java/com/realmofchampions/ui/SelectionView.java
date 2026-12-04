@@ -26,18 +26,18 @@ public class SelectionView extends VBox {
         Label heroLabel = new Label("Choose Your Hero:");
         heroBox = new ComboBox<>();
         heroBox.getItems().addAll(
-            "Warrior - Arthur (120 HP, 15 ATK)",
-            "Archer - Robin (100 HP, 20 ATK)",
-            "Mage - Merlin (70 HP, 30 ATK)"
+            "Warrior - Arthur (250 HP, 20 ATK)",
+            "Archer - Robin (220 HP, 22 ATK)",
+            "Mage - Merlin (190 HP, 24 ATK)"
         );
         heroBox.getSelectionModel().selectFirst();
 
         Label enemyLabel = new Label("Choose Your Opponent:");
         enemyBox = new ComboBox<>();
         enemyBox.getItems().addAll(
-            "Sneaky Goblin (50 HP, 10 ATK)",
-            "Brutal Orc (150 HP, 25 ATK)",
-            "Ancient Dragon (200 HP, 30 ATK)"
+            "Sneaky Goblin (120 HP, 12 ATK)",
+            "Brutal Orc (230 HP, 16 ATK)",
+            "Ancient Dragon (300 HP, 18 ATK)"
         );
         enemyBox.getSelectionModel().selectFirst();
 

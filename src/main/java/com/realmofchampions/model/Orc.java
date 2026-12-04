@@ -7,7 +7,7 @@ public class Orc extends Character implements SpecialAbility {
     private int cooldown = 0;
 
     public Orc(String name) {
-        super(name, 150, 25);
+        super(name, 230, 16);
     }
 
     @Override
@@ -21,7 +21,7 @@ public class Orc extends Character implements SpecialAbility {
     public void useSpecialAbility(Attackable target) {
         if (!canUseSpecialAbility()) return;
         System.out.println(this.name + " uses BRUTAL SMASH!");
-        target.takeDamage(this.baseAttackPower + 20);
+        target.takeDamage(this.baseAttackPower + 12);
         cooldown = 3;
     }
 

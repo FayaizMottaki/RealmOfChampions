@@ -7,7 +7,7 @@ public class Dragon extends Character implements SpecialAbility {
     private int cooldown = 0;
 
     public Dragon(String name) {
-        super(name, 200, 30); // Higher HP and attack than Orc
+        super(name, 300, 18); // Higher HP and attack than Orc
     }
 
     @Override
@@ -21,7 +21,7 @@ public class Dragon extends Character implements SpecialAbility {
     public void useSpecialAbility(Attackable target) {
         if (!canUseSpecialAbility()) return;
         System.out.println(this.name + " unleashes INFERNO BREATH!");
-        target.takeDamage(this.baseAttackPower + 25);
+        target.takeDamage(this.baseAttackPower + 14);
         cooldown = 3;
     }
 

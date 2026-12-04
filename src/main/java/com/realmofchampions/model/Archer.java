@@ -7,7 +7,7 @@ public class Archer extends Character implements SpecialAbility {
     private int cooldown = 0;
 
     public Archer(String name) {
-        super(name, 100, 20);
+        super(name, 220, 22);
     }
 
     @Override
@@ -21,7 +21,7 @@ public class Archer extends Character implements SpecialAbility {
     public void useSpecialAbility(Attackable target) {
         if (!canUseSpecialAbility()) return;
         System.out.println(this.name + " uses PIERCING SHOT!");
-        target.takeDamage(this.baseAttackPower + 15);
+        target.takeDamage(this.baseAttackPower + 18);
         cooldown = 2;
     }
 

@@ -7,7 +7,7 @@ public class Warrior extends Character implements SpecialAbility {
     private int cooldown = 0;
 
     public Warrior(String name) {
-        super(name, 120, 15);
+        super(name, 250, 20);
     }
 
     @Override
@@ -21,7 +21,7 @@ public class Warrior extends Character implements SpecialAbility {
     public void useSpecialAbility(Attackable target) {
         if (!canUseSpecialAbility()) return;
         System.out.println(this.name + " uses HEAVY STRIKE!");
-        target.takeDamage(this.baseAttackPower * 2);
+        target.takeDamage(this.baseAttackPower + 15);
         cooldown = 2;
     }
 
